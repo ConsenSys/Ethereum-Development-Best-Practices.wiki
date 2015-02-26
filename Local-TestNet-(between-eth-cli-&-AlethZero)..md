@@ -1,5 +1,7 @@
 # Local TestNet
 
+(NOTE 26 Feb 2015: This is not required anymore. AlethZero now uses the same data as eth-cli. Not sure when the move was implemented, but at least from cb2a1aa869e0cdf5eb8c475bf5a62901a9a66a0b onwards).  
+  
 This is a simple guide on how to run a local testnet, between 2 nodes on your own computer (between AlethZero & eth-cli). AlethZero & eth-cli store blockchain data in different directories.   
   
 The trick is to make sure that neither node listens to the "outside". The most important part is to use a port anyone else uses. Turning UPNP off means your node isn't trying to find other nodes. In the scenario that 2 local testnets use the same, having UPNP on means they can potentially discover each other. So it's best just to turn it off (and use a relatively unique port number).  
