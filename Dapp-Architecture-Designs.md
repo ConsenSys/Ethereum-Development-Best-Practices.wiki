@@ -29,23 +29,36 @@ An example is a prediction market that consists of multiple oracles that reveal 
 
 Pros:
 - Modularity. For example, you don't have to build a future-proof token management system for selling shares in a prediction market, as it is expected to have a time limit. If new functionality is wanted, it can start with new bets.
+
 Cons:
 - More expensive due to modularity.
 
-## State-ful contract + Stateless functions.
+##Hub and Spoke
 
-This is a design paradigm that is focused on future proofing state. Since a contract is made up of both its functions and its state, it is immutable once published. Somewhere in the future, new functionality might be desired. One option is to copy state across (which will be expensive), or design a dapp in which its functionality is split into a separate contract. In other words, one contract simply keeps state and has very minimal functionality (that modifies this state), while the rest of the functionality is conferred to another contract. State changes are only allowed when it is passed from this specific contract.
+The Hub and Spoke pattern uses modular, stateful _Spoke_ contracts for long-term storage and a _Hub_ contract for access control to methods interacting with Spokes. The Spoke contracts should contain only app storage and methods for accessing and mutating that storage. _Private_ Spoke modules should have a pointer to an `owner` or `admin` contract (initialized on creation) that points to a Hub contract, and stop execution when called from any other address. A hub contract contains pointers to these Spoke contracts and may include some configurable properties that require some vote or permission or other logic to set.
 
-For example, a token-based community has a core: it's token balances. Apps are built on top of these for the token-based community. To interact with it, it goes through administrator contract (the stateless functions contracts). In the future it wants to upgrade its administrative functions and thus votes to swop out the current administrator functions for a new one. An admin contract even has rules on how itself can be swopped out and by whom.
+####Hub-governed upgrading
 
-The stateless functions means that it can be used for any state-ful contract. Thus only one admin contract would have to be published and can be used by anyone. It acts sort of like a gatekeeper that has certain rules and asks the cores it talks to for permissions.
+For upgradeability, private Spoke contracts may want to include a `chown` method, callable only by the current hub, so the original Hub contract can be swapped for a new contract. For a clean upgrade, the Hub contract could include an `upgrade` method that when passed the address of the new Hub, will send that to the `chown` method of all its Spoke contracts, then auto-unregister itself from any registries, and finally suicide itself or set a pointer to the new contract indicating its obsolescence.
 
-Another example of this design paradigm is something like Republic of DOUG: a DAO management system. It has a hub that has pointers to spokes that can do various additional functionalities. However, it is not entirely similar, since the spokes have state.
+A potential use case for this pattern is to have contract factories spawn new Hub and Spoke contracts with some predictable makeup (e.g. only a limited set of configurable elements) and optionally let the spawned contracts be added to a set of registries with data structures to efficiently support operations like search and/or sorting. Therefore these registries will contain only contracts with storage meeting some expected pattern. And by using an upgrade method that unregisters the hub contract from that set of registries, those registries can be guaranteed to list only valid contract addresses at any time.
 
+####Spoke-governed upgrading
+
+A Hub and Spokes pattern can also be supported by a core Spoke contract with upgrade control over its own Hub. For example, a token-based community has a core: it's token balances. Apps are built on top of these for the token-based community. To interact with it, it goes through administrator contract (the stateless functions contracts). In the future it wants to upgrade its administrative functions and thus votes to swop out the current administrator functions for a new one.
+
+####Hub as a name registry
+
+Another example of this design paradigm is something like Republic of DOUG: a DAO management system. It has a Hub with pointers to Spokes that can do various additional functionalities. However, it is not entirely similar, since the the Hub acts more as a name registry for interop between Spokes which can be individually upgraded.
+
+###Hub and Spoke Pros and Cons:
 Pros:
-- Extreme modularity. The core state contract should never have to change [besides pointing to its admin contract].
-- Future proof.
+- Extreme modularity. The Spoke contracts should never have to change [besides the pointer to its admin contract].
+- The Hub contract can unilaterally _own_ the storage of its private Spokes, and can swap out all of its access control and functionality if desired
+- Although it won't work in all cases, Hubs could support upgrading Spoke contracts as well. If a hub wants to upgrade one of its spokes, it could upgrade itself to a new hub that includes logic for switching between _spoke_i_v1_ and _spoke_i_v2_. It would likely need to support this logic in the UI as well.
 
 Cons:
-- Possible incompatibility. Some dapps assume that both are in the same contract, and thus could have potential issues (in terms of who msg.sender is for example when interacting with external dapps).
+- Upgrading hub contracts is do-or-die. If there's a bug, a bad address is passed, or it fails for any reason, spoke storage could get locked up forever.
+- Both Hub-Spoke upgrade patterns introduce an attack vector: if the upgrade access control is not sufficient or if enough accounts controlling the hub decide to act badly, a subverted upgrade could: lock up the app storage forever, sell it to a malevolent actor, steal ether from Spoke contracts, etc. To prevent ether loss from Spokes in such an attack (and thus, eliminating much of the incentive for an attack), Spokes containing ether or other tokens of value can use the (origin) or (caller) opcodes to define the account id for withdraw or transfer methods. However using (origin) does eliminate the possibility for contracts arbitrarily controlling their own balances.
 - Potentially more expensive over time than copying state over.
+- Possible incompatibility. Some dapps assume that both are in the same contract, and thus could have potential issues (in terms of who msg.sender is for example when interacting with external dapps).
