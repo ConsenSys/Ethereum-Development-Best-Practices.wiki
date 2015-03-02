@@ -40,6 +40,8 @@ For example, a token-based community has a core: it's token balances. Apps are b
 
 The stateless functions means that it can be used for any state-ful contract. Thus only one admin contract would have to be published and can be used by anyone. It acts sort of like a gatekeeper that has certain rules and asks the cores it talks to for permissions.
 
+Another example of this design paradigm is something like Republic of DOUG: a DAO management system. It has a hub that has pointers to spokes that can do various additional functionalities. However, it is not entirely similar, since the spokes have state.
+
 Pros:
 - Extreme modularity. The core state contract should never have to change [besides pointing to its admin contract].
 - Future proof.
