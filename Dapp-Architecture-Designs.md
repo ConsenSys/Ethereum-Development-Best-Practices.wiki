@@ -25,7 +25,7 @@ The dapps on the edges exist on their own. In some of these cases hooks are requ
 
 This is most likely what most complex dapps will look like. Concerns are separated in terms of functionality. Some parts are supposed to exist longer than others. They are dependent on each other for functionality. It's more an ecosystem, with potentially different interfaces to it.
 
-An example is a prediction market that consists of multiple oracles that reveal information & contracts that sell & manage the shares of events. Another example is a game where the game world might consists of a tile per contract scheme, and then confers rights to other contracts to change the tile according to some game rules.
+An example is a prediction market that consists of multiple oracles that reveal information & contracts that sell & manage the shares of events. Another example is a game where the game world might consists of a tile per contract scheme, and then confers rights to other contracts to change the tile according to some game rules.  
 
 Pros:
 - Modularity. For example, you don't have to build a future-proof token management system for selling shares in a prediction market, as it is expected to have a time limit. If new functionality is wanted, it can start with new bets.
