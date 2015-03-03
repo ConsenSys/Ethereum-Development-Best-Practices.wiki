@@ -51,6 +51,10 @@ A Hub and Spokes pattern can also be supported by a core Spoke contract with upg
 
 Another example of this design paradigm is something like Republic of DOUG: a DAO management system. It has a Hub with pointers to Spokes that can do various additional functionalities. However, it is not entirely similar, since the the Hub acts more as a name registry for interop between Spokes which can be individually upgraded.
 
+####Hub as delegator only.
+
+In this design, the hub is only responsible for keeping track of permissions. Contracts are given permission to manipulate state. Any other state (besides mapping of permissions) is kept in other contracts and are referable. So, in other words, you will have multiple state contracts, and multiple function contracts. A function can have permission to edit state of contract 1, 3, & 5. Function 2 has permission to edit state of 1, 2, 4, 7 (for example). Permissions can be revoked. This paradigm means that new functions can be built, and old functions be turned off. This also means any future required can state can be "tacked" onto the delegator hub. A master function contract can optionally be added that determines how permissions are lent/revoked (ie, through owner or votes for example).
+
 ###Hub and Spoke Pros and Cons:
 Pros:
 - Extreme modularity. The Spoke contracts should never have to change [besides the pointer to its admin contract].
