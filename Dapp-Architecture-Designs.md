@@ -5,9 +5,11 @@ Designing dapps can take several forms. There are, for example, important consid
 ## Closed-system Dapp
 
 This is the most simple form. A dapp that is one contract, and keeps all its state and functions within it.
+
 Pros:
 - Simple to understand & design for.
 - Cheapest (no requirement to talk to other contracts).
+
 Cons:
 - Immutable functionality. Once published there is no way to change behaviour.
 
