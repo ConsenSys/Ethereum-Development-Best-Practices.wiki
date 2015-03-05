@@ -22,21 +22,21 @@ it will simply forward the data along to the specified address. A routing contra
 
 The most basic version would be as follows.
 
-`contract router {`
-  `bytes data;`
-  `function() { `
-    `data = msg.data;`
-    `address to = internal_mapping[msg.sender][msg.sig];`
-    `to.call(data);`
-  `}`
+    `contract router {`
+      `bytes data;`
+      `function() { `
+        `data = msg.data;`
+        `address to = internal_mapping[msg.sender][msg.sig];`
+        `to.call(data);`
+      `}`
   
-  `function setRoute(address _from, hash32 _functionSig, address _to) {`
-      `//add some potential measure that only allows certain entities to update mappings.`
-      `internal_mapping[_from][_functionSig] = _to;`
-  `}`
+      `function setRoute(address _from, hash32 _functionSig, address _to) {`
+          `//add some potential measure that only allows certain entities to update mappings.`
+          `internal_mapping[_from][_functionSig] = _to;`
+      `}`
   
-  `mapping(address => mapping(hash32 =>address)) internal_mapping;`
-`}`
+      `mapping(address => mapping(hash32 =>address)) internal_mapping;`
+    `}`
 
 (NOTE: "msg.sig" is currently being implemented and not available at the present state. It used to fetch the function signature from msg.data).
 
