@@ -1,4 +1,5 @@
-#Modular Functions (WIP. Will update/finish after more testing)
+#Modular Functions
+(WIP. Will update/finish after more testing)
 
 There are several use cases where dynamic/modular functions are wanted. Some contract might be upgraded, but the old contract can't be upgraded (due to issues required to keeping state). In this case, having a modular forwarding function means that you can use upgraded functionality without having to swop out several contracts, in the event that you only want to upgrade one contract. Another example is that  in some cases, you know that you will be swopping out contracts for new functionality and thus for your dapp constellation to effectively contact other dapps in the ecosystem, it requires a communal "gate" (like a set RPC interface). This is essentially a way to forward requests from the outside -> in and vice versa. An example of this is the use of something like connecting a sub-currency to EtherEx.
 
