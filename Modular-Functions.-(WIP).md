@@ -22,21 +22,21 @@ it will simply forward the data along to the specified address. A routing contra
 
 The most basic version would be as follows.
 
-    `contract router {`
-      `bytes data;`
-      `function() { `
-        `data = msg.data;`
-        `address to = internal_mapping[msg.sender][msg.sig];`
-        `to.call(data);`
-      `}`
+    contract router {
+      bytes data;
+      function() { 
+        data = msg.data;
+        address to = internal_mapping[msg.sender][msg.sig];
+        to.call(data);
+      }
   
-      `function setRoute(address _from, hash32 _functionSig, address _to) {`
-          `//add some potential measure that only allows certain entities to update mappings.`
-          `internal_mapping[_from][_functionSig] = _to;`
-      `}`
+      function setRoute(address _from, hash32 _functionSig, address _to) {
+          //add some potential measure that only allows certain entities to update mappings.
+          internal_mapping[_from][_functionSig] = _to;
+      }
   
-      `mapping(address => mapping(hash32 =>address)) internal_mapping;`
-    `}`
+      mapping(address => mapping(hash32 =>address)) internal_mapping;
+    }
 
 (NOTE: "msg.sig" is currently being implemented and not available at the present state. It used to fetch the function signature from msg.data).
 
@@ -52,6 +52,6 @@ NOTE: This hasn't been thoroughly tested due to the fact that msg.sig is not fun
 
     etherex_address.call(string4(string32(sha3("deposit(address,uint,uint)"))), _a, _am, _m_id);
 
-This calls the deposit function with the rest of the parameters. However, making it modular would mean dissecting the msg.data (which doesn't also seem possible yet) and getting argument information in order to craft the above line. It would be manual and have a limit. Since it would have to be: if 1 argument, if 2 arguments, if 3 arguments, etc. Maybe up a to max of 15 for the time being.
+This calls the deposit function with the rest of the parameters. However, making it modular would mean dissecting the msg.data (which doesn't also seem possible yet) and getting argument information in order to craft the above line. It would be manual and have a limit. Since it would have to be: if 1 argument, if 2 arguments, if 3 arguments, etc. Maybe up a to max of 15 for the time being. This has been tested and works.
 
 NOTE 2: This does not work in all scenarios. This only wishful in scenarios where needs to remain a static link with modular parts in the background. The sub-currency dapp would need to be modified to also forward any "msg.sender" requests from outside the router. The sub-currency will trust this, if it trust the router is doing its job. In some scenarios, it would better to use tx.origin instead where it is implied to mean the user that is initiating the transaction.
