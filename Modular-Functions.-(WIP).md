@@ -49,10 +49,14 @@ As you can see this isn't 100% safe as there exists the possibility that you wou
 
 If a call comes from the outside, it will talk to the router first, and similarly, if the router is set up properly by whomever controls it, will forward the request along.
 
-NOTE: This hasn't been thoroughly tested due to the fact that msg.sig is not functional yet. It is however possible to do a longer work-around by using the call() function by specifying function names. In other you can do:
+NOTE: This hasn't been thoroughly tested due to the fact that msg.sig is not functional yet. It is however possible to do a longer work-around by using the call() function by specifying function names. In other words, you can do:
 
     etherex_address.call(string4(string32(sha3("deposit(address,uint,uint)"))), _a, _am, _m_id);
 
 This calls the deposit function with the rest of the parameters. However, making it modular would mean dissecting the msg.data (which doesn't also seem possible yet) and getting argument information in order to craft the above line. It would be manual and have a limit. Since it would have to be: if 1 argument, if 2 arguments, if 3 arguments, etc. Maybe up a to max of 15 for the time being. This has been tested and works.
 
 NOTE 2: This does not work in all scenarios. This only wishful in scenarios where needs to remain a static link with modular parts in the background. The sub-currency dapp would need to be modified to also forward any "msg.sender" requests from outside the router. The sub-currency will trust this, if it trust the router is doing its job. In some scenarios, it would better to use tx.origin instead where it is implied to mean the user that is initiating the transaction.
+
+###One contract function routers
+
+To mitigate in the scenario, a specific function could always have one router for it. In scenarios where there are hooks, this is done in the easiest manner, since you can then use Solidity's modifiers to pass through the function name (as a string). In the mapping is an address to forward it to. In this way, there is no ambiguity on where to forward the contract, as the router has only destination.
