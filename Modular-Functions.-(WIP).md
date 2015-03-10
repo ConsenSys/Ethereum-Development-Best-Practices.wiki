@@ -39,7 +39,11 @@ The most basic version would be as follows.
       mapping(address => mapping(hash32 =>address)) internal_mapping;
     }
 
-(NOTE: "msg.sig" is currently being implemented and not available at the present state. It used to fetch the function signature from msg.data).
+(NOTE: "msg.sig" is currently being implemented and not available at the present state. It is used to fetch the function signature from msg.data. In the mean time, Chriseth recommends using this
+
+    (((uint(msg.data[0]) * 256 | uint(msg.data[1])) * 256 | uint(msg.data[2])) * 256 | uint(msg.data[3])
+
+It ORs the first 4 bytes together. Not tested yet.).
 
 So what happens here is that there is mapping based on the contract it is sent from along with the function signature, by which it is then mapped to a specific address to forward to. For example, in EtherEx case.
 
