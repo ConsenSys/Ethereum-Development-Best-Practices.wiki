@@ -1,6 +1,6 @@
 # Ethereum
 
-[http://www.ethereum.org](http://www.ethereum.org).
+[http://www.ethereum.org](http://www.ethereum.org).   
 [http://github.com/ethereum](http://github.com/ethereum).
 
 There's a lot of parts to Ethereum and this page serves to give an intro on where to start with development and understanding of it.
@@ -35,6 +35,6 @@ To start coding in Solidity: [https://dappsforbeginners.wordpress.com/](https://
 To delve more deeper into architecting contracts: start here ->  https://dappsforbeginners.wordpress.com/[https://dappsforbeginners.wordpress.com/](https://dappsforbeginners.wordpress.com/)
 
 Other places to hang out:
-#ethereum IRC on Freenode.
-[http://www.reddit.com/r/ethereum](http://www.reddit.com/r/ethereum)
-[https://forum.ethereum.org](https://forum.ethereum.org)
+#ethereum IRC on Freenode.   
+[http://www.reddit.com/r/ethereum](http://www.reddit.com/r/ethereum)   
+[https://forum.ethereum.org](https://forum.ethereum.org)   
