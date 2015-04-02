@@ -34,7 +34,7 @@ This is the planned launch process: https://blog.ethereum.org/2015/03/03/ethereu
 To start coding in Solidity: [https://dappsforbeginners.wordpress.com/](https://dappsforbeginners.wordpress.com/)
 To delve more deeper into architecting contracts: start here ->  https://dappsforbeginners.wordpress.com/[https://dappsforbeginners.wordpress.com/](https://dappsforbeginners.wordpress.com/)
 
-Other places to hang out:
+Other places to hang out:   
 \#ethereum IRC on Freenode.   
 [http://www.reddit.com/r/ethereum](http://www.reddit.com/r/ethereum)   
 [https://forum.ethereum.org](https://forum.ethereum.org)   
