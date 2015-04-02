@@ -7,7 +7,7 @@ There's a lot of parts to Ethereum and this page serves to give an intro on wher
 
 First: [the official wiki](https://github.com/ethereum/wiki/wiki) is a good place to poke around in, but you'll still be confused if you are new.
 
-Ethereum has 2 core parts you should care about as a dapp (decentralized-app developer): what client you use (how you interact with the network), and what language you use to write the contracts.
+Ethereum has 2 core parts you should care about as a dapp (decentralized-app) developer: what client you use (how you interact with the network), and what language you use to write the contracts.
 
 ## Clients
 
