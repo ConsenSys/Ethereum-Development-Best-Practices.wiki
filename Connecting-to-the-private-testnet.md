@@ -24,6 +24,6 @@ The testnet has a faucet that's useful for acquiring ether without needing to mi
 and you will receive %0.01 of the current balance or 50 ETH, whichever is less. This is rate limited to 10x an hour
 You can also request specific amounts by adding the amount query
 
-`curl -X POST -d 'address=<recipient>&amount=<amount>' http://host:port/faucet`
+`curl -X POST -d 'address=<recipient>&amount=<amount>' http://testnet.consensys.net/faucet`
 
 This responds with the wei amount sent or "Rate limit exceeded"
