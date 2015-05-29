@@ -1,4 +1,4 @@
-## Up-and-running with Ethereum and AlethZero on OS X.
+## Up and running with Ethereum and AlethZero on OS X.
 
 1. Install homebrew (a package manager) by entering this command in Terminal (or your preferred command line client).
 
