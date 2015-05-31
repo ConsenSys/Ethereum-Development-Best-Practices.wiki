@@ -17,11 +17,7 @@
 
 8. Say yes to the RSA fingerprint challenge to continue connecting. You are now logged in as root.
 
-9. You’ll want to add a password to this account just for extra security
-    ```
-    $ sudo passwd ubuntu
-    ```
-And enter a password you’ll remember.
+9. You’ll want to add a password to this account just for extra security. Enter `$ sudo passwd ubuntu` and enter a password you’ll remember.
 
 10. Now we’ll actually install Ethereum. Warning: installing qt can take a long time. On a T2 box it may well kill your CPU credit balance (which regenerates over time).
     ```
