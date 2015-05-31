@@ -1,4 +1,4 @@
-##Up-and-running with Ethereum: Ubuntu and EC2
+##Up-and-running with Ethereum: Ubuntu on EC2
 
 1. Launch a new EC2 instance from the management console at aws.amazon.com. T2 micro instances are free (one per account is, anyway).
 
