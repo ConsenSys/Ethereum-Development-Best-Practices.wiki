@@ -20,6 +20,7 @@
 9. You’ll want to add a password to this account just for extra security. Enter `$ sudo passwd ubuntu` and enter a password you’ll remember.
 
 10. Now we’ll actually install Ethereum. Warning: installing qt can take a long time. On a T2 box it may well kill your CPU credit balance (which regenerates over time).
+
     ```
     $ sudo add-apt-repository ppa:ethereum/ethereum-qt
     $ sudo add-apt-repository ppa:ethereum/ethereum
@@ -27,6 +28,7 @@
     $ sudo apt-get install cpp-ethereum
     ```
 11. In the future you can use
+
     ```
     $ sudo apt-get update
     $ sudo apt-get dist-upgrade
