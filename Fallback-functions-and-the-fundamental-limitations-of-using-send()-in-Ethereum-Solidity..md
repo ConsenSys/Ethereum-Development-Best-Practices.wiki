@@ -6,7 +6,7 @@ Fallback functions are triggered when the function signature does not match any 
 
 send() specifies a blank function signature and thus it will always trigger the fallback function if it exists.
 
-Here's an example:
+Here's an example (from: https://github.com/ethereum/wiki/wiki/Solidity-Tutorial#fallback-functions):
 
 ```
 contract Test {
