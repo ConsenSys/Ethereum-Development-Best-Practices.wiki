@@ -6,6 +6,22 @@ Fallback functions are triggered when the function signature does not match any 
 
 send() specifies a blank function signature and thus it will always trigger the fallback function if it exists.
 
+Here's an example:
+
+```
+contract Test {
+  function() { x = 1; }
+  uint x;
+}
+
+contract Caller {
+  function callTest(address testAddress) {
+    Test(testAddress).call('0xabcdefgh'); // hash does not exist
+    // results in Test(testAddress).x becoming == 1.
+  }
+}
+```
+
 ##Abuse?
 
 Let's assume you have the following scenario:
