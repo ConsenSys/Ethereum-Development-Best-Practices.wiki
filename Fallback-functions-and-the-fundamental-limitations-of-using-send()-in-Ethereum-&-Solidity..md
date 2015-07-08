@@ -76,7 +76,7 @@ In Solidity, issuing a call() without specifying the gas, it tries to save 34050
 
 Specifying the gas cost per "value transfer" could work if you know beforehand how deep the layer is and how many value transfers will occur. This is difficult to determine though.
 
-## Breadth, not Depth
+### Breadth, not Depth
 
 If the system relies on the fact that at each point, wei should be transferred, then instead of using fallback functions and multi-layered sub-executions, the system could first map the layers and then issue sends() from the top layer. ie, instead of doing "tx.origin -> send() -> send() -> send() -> send() -> etc", it will do:
 
@@ -88,11 +88,15 @@ tx.origin -> doCrawlOfWhomToPay() -> send()
 
 ```
 
-## Code Audits
+### Code Audits
 
 Another possible way to use the unsafe method "address.call.value(<wei>)()", but only use certain functions that you can trust won't deplete the gas. ie, depending on the system: develop a function called "safeSend(uint _wei)" which maps to a specific bytecode. This audited signature is first checked (say with getCode) to see if it exists in the bytecode. [Sidenote: address.code is planned to be implemented in Solidity, so this will make it possible].
 
 This is preliminary, and more in depth explorations will need to be done. Potential additional services is to use reputation systems + registries to basically ask a contract: "is this safe?" before executing the code.
+
+### Oracles
+
+When using send(), you basically have enough gas to log that it received money. When this happens an oracle can pick up this action and re-issue a transaction, supplying it with gas to essentially "keep going".
 
 ## Conclusion
 
