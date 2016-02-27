@@ -101,3 +101,8 @@ When using send(), you basically have enough gas to log that it received money. 
 ## Conclusion
 
 A subtlety to remember: if a value transfer happens and the execution fails, the value transfer still happens (due to the stipend). It is not possible to do layered sends() in Solidity. In other words, triggering cascades of sends(). Work-arounds are required. Got any ideas? Let me know. :+1: simon.delarouviere@consensys.net.
+
+## Post Script
+
+Also please consider the discussion here:
+    https://www.reddit.com/r/ethereum/comments/47ts9p/is_it_unsafe_to_send_eth_from_contracts_with_the/
