@@ -35,29 +35,29 @@ Pros:
 Cons:
 - More expensive due to modularity.
 
-##Hub and Spoke
+## Hub and Spoke
 
 The Hub and Spoke pattern uses modular, stateful _Spoke_ contracts for long-term storage and a _Hub_ contract for access control to methods interacting with Spokes. The Spoke contracts should contain only app storage and methods for accessing and mutating that storage. _Private_ Spoke modules should have a pointer to an `owner` or `admin` contract (initialized on creation) that points to a Hub contract, and stop execution when called from any other address. A hub contract contains pointers to these Spoke contracts and may include some configurable properties that require some vote or permission or other logic to set.
 
-####Hub-governed upgrading
+#### Hub-governed upgrading
 
 For upgradeability, private Spoke contracts may want to include a `chown` method, callable only by the current hub, so the original Hub contract can be swapped for a new contract. For a clean upgrade, the Hub contract could include an `upgrade` method that when passed the address of the new Hub, will send that to the `chown` method of all its Spoke contracts, then auto-unregister itself from any registries, and finally suicide itself or set a pointer to the new contract indicating its obsolescence.
 
 A potential use case for this pattern is to have contract factories spawn new Hub and Spoke contracts with some predictable makeup (e.g. only a limited set of configurable elements) and optionally let the spawned contracts be added to a set of registries with data structures to efficiently support operations like search and/or sorting. Therefore these registries will contain only contracts with storage meeting some expected pattern. And by using an upgrade method that unregisters the hub contract from that set of registries, those registries can be guaranteed to list only valid contract addresses at any time.
 
-####Spoke-governed upgrading
+#### Spoke-governed upgrading
 
 A Hub and Spokes pattern can also be supported by a core Spoke contract with upgrade control over its own Hub. For example, a token-based community has a core: it's token balances. Apps are built on top of these for the token-based community. To interact with it, it goes through administrator contract (the stateless functions contracts). In the future it wants to upgrade its administrative functions and thus votes to swop out the current administrator functions for a new one.
 
-####Hub as a name registry
+#### Hub as a name registry
 
 Another example of this design paradigm is something like Republic of DOUG: a DAO management system. It has a Hub with pointers to Spokes that can do various additional functionalities. However, it is not entirely similar, since the the Hub acts more as a name registry for interop between Spokes which can be individually upgraded.
 
-####Hub as delegator only.
+#### Hub as delegator only.
 
 In this design, the hub is only responsible for keeping track of permissions. Contracts are given permission to manipulate state. Any other state (besides mapping of permissions) is kept in other contracts and are referable. So, in other words, you will have multiple state contracts, and multiple function contracts. A function can have permission to edit state of contract 1, 3, & 5. Function 2 has permission to edit state of 1, 2, 4, 7 (for example). Permissions can be revoked. This paradigm means that new functions can be built, and old functions be turned off. This also means any future required can state can be "tacked" onto the delegator hub. A master function contract can optionally be added that determines how permissions are lent/revoked (ie, through owner or votes for example).
 
-###Hub and Spoke Pros and Cons:
+### Hub and Spoke Pros and Cons:
 Pros:
 - Extreme modularity. The Spoke contracts should never have to change [besides the pointer to its admin contract].
 - The Hub contract can unilaterally _own_ the storage of its private Spokes, and can swap out all of its access control and functionality if desired
